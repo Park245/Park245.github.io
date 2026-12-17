@@ -113,7 +113,6 @@
     background: var(--card); border-left: 3px solid var(--accent); border-radius: 4px;
   }
   .abstract.open { display: block; }
-  .bib { font: .8rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-x: auto; }
 
   /* timeline items */
   .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; margin-bottom: 22px; }
@@ -212,17 +211,10 @@
       <div class="btns">
         <button class="btn" data-abs="abs1">Abstract</button>
         <a class="btn" href="https://github.com/Park245/fusion-operator-panorama">Code</a>
-        <button class="btn" data-abs="bib1">BibTeX</button>
       </div>
       <div class="abstract" id="abs1">
         MultiDiffusion builds a panorama by denoising overlapping latent crops and fusing their predictions at every step. With an even number of overlapping crops, median fusion must choose the lower, the upper, or the average of the two middle values. We compared five fusion operators on 8,000 images (100 prompts × 16 seeds, SD 2.1-base) and found that this tie-breaking direction matters: lower median raised Laplacian-variance sharpness by 8.42% over the mean, while upper median lowered it by 7.56%. The effect survives contrast normalization and agrees with BRISQUE, at a small cost in CLIP prompt fidelity.
       </div>
-      <pre class="abstract bib" id="bib1">@inproceedings{park2026tiebreaking,
-  title     = {Effect of Tie-Breaking Direction on Sharpness in MultiDiffusion Latent Fusion},
-  author    = {Park, Jaeyeon and Lee, Taeho and Jeong, Jeonghun and Koh, Yeong Jun},
-  booktitle = {IEEE/IEIE International Conference on Consumer Electronics -- Asia (ICCE-Asia)},
-  year      = {2026}
-}</pre>
     </div>
   </div>
 </section>
