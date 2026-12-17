@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaeyeon Park</title>
+<meta name="description" content="Jaeyeon Park — undergraduate researcher in computer vision and generative models at Chungnam National University.">
+<style>
+  :root {
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --line: #e5e5e5;
+    --accent: #1a5fb4;
+    --bg: #ffffff;
+    --chip: #f3f5f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --text:#e8e8ea; --muted:#a0a4aa; --line:#2c2f33; --accent:#7fb2ff; --bg:#121416; --chip:#1d2024; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { display: flex; gap: 32px; align-items: center; margin-bottom: 40px; }
+  header img { width: 150px; height: 150px; object-fit: cover; object-position: top; border-radius: 50%; flex-shrink: 0; }
+  h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.01em; }
+  .ko { color: var(--muted); font-weight: 400; font-size: 1.2rem; margin-left: 6px; }
+  .role { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.95rem; }
+  h2 {
+    font-size: 1.15rem; margin: 44px 0 16px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--line); letter-spacing: 0.01em;
+  }
+  p { margin: 0 0 12px; }
+  .item { margin-bottom: 22px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .title { font-weight: 600; }
+  .date { color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 0.95rem; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .pub { padding: 16px 18px; background: var(--chip); border-radius: 10px; }
+  .pub .authors b { font-weight: 600; }
+  .venue { font-style: italic; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: var(--chip); padding: 3px 10px; border-radius: 999px; font-size: 0.9rem; }
+  .badge { display: inline-block; font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); margin-left: 6px; vertical-align: 2px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 600px) {
+    header { flex-direction: column; text-align: center; gap: 18px; }
+    .links { justify-content: center; }
+    h1 { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <img src="assets/profile.jpg" alt="Photo of Jaeyeon Park">
+  <div>
+    <h1>Jaeyeon Park<span class="ko">박재연</span></h1>
+    <p class="role">Undergraduate Researcher, Computer Vision Lab<br>Chungnam National University, Daejeon, Korea</p>
+    <div class="links">
+      <a href="mailto:pjy0192@o.cnu.ac.kr">Email</a>
+      <a href="https://github.com/Park245">GitHub</a>
+      <a href="https://www.linkedin.com/in/jaeyeon-park2">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>About</h2>
+  <p>I'm a Computer Science and Engineering undergraduate at Chungnam National University (GPA 4.26/4.5) and an undergraduate researcher in the Computer Vision Lab, advised by Prof. Yeong Jun Koh.</p>
+  <p>My research interests are generative models and computer vision. Through the AI and Generative Models program at the University of Illinois Urbana-Champaign and the follow-up research after it, I published a first-author paper at IEEE/IEIE ICCE-Asia 2026 showing that the tie-breaking rule in median fusion has a large, consistent effect on image sharpness in MultiDiffusion panorama generation.</p>
+  <p>I'm preparing for graduate study in computer vision.</p>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <div class="pub">
+    <div class="title">Effect of Tie-Breaking Direction on Sharpness in MultiDiffusion Latent Fusion</div>
+    <div class="authors"><b>Jaeyeon Park</b>, T. Lee, J. Jeong, and Y. J. Koh</div>
+    <div class="venue">IEEE/IEIE International Conference on Consumer Electronics – Asia (ICCE-Asia), Oct. 2026<span class="badge">First author</span></div>
+    <ul>
+      <li>Large-scale study of 8,000 generated panoramas (100 prompts × 16 seeds × 5 fusion methods) comparing latent-fusion methods for MultiDiffusion.</li>
+      <li>Found that the tie-breaking rule in median fusion has a large, consistent effect on image sharpness, confirmed with BRISQUE, a contrast-normalization control, and a CLIP-based check.</li>
+    </ul>
+    <div class="links" style="margin-top:8px"><a href="https://github.com/Park245/fusion-operator-panorama">Code</a></div>
+  </div>
+</section>
+
+<section>
+  <h2>Research Experience</h2>
+
+  <div class="item">
+    <div class="row"><span class="title">Undergraduate Research Assistant, Computer Vision Lab</span><span class="date">Mar 2026 – Present</span></div>
+    <div class="sub">Chungnam National University · Advisor: Prof. Yeong Jun Koh</div>
+    <ul>
+      <li>Reviewed Transformer-based object detection papers (DETR, Deformable DETR, DN-DETR, DINO) in lab paper-review sessions.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="row"><span class="title">Visiting Student, AI and Generative Models</span><span class="date">Jul 2026 – Sep 2026</span></div>
+    <div class="sub">Global Education and Training, University of Illinois Urbana-Champaign (Global SW/AI Talent Program)</div>
+    <ul>
+      <li>Implemented DDPM with Classifier-Free Guidance on MNIST; compared generation quality across guidance strengths and ran RePaint-based inpainting experiments (<a href="https://github.com/Park245/ddpm-cfg-mnist">code</a>).</li>
+      <li>Follow-up research on MultiDiffusion panorama generation (Aug–Sep 2026), published as a first-author paper at ICCE-Asia 2026.</li>
+      <li>Received a Certificate of Recognition from UIUC Global Education and Training.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <div class="row"><span class="title">Chungnam National University</span><span class="date">Mar 2022 – Feb 2028 (expected)</span></div>
+    <div class="sub">B.S. in Computer Science and Engineering · Minor in Cloud Computing (in progress)</div>
+    <ul>
+      <li>GPA 4.26/4.5 (Major 4.28/4.5) · Academic scholarship every semester</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Honors &amp; Awards</h2>
+  <div class="item">
+    <div class="row"><span class="title">Dean's Award for Academic and Research Excellence</span><span class="date">Dec 2026</span></div>
+    <div class="sub">College of Engineering, Chungnam National University</div>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="row"><span class="title">Machine Learning Course Team Project (Kaggle)</span><span class="date">Fall 2026</span></div>
+    <ul>
+      <li>Binary classifier predicting player death from game combat data, evaluated by F1 score; compared decision-threshold tuning and domain-knowledge features under identical settings.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Other Experience</h2>
+  <ul>
+    <li>pwn.college Security Training, Arizona State University (COSS CNU–ASU Exchange Program) <span class="date">· Jan – Feb 2026</span></li>
+    <li>Attendee, DEF CON 33, Las Vegas <span class="date">· Aug 2025</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Leadership</h2>
+  <ul>
+    <li>President, Student Council, Dept. of Computer and Artificial Intelligence, CNU <span class="date">· Jan 2026 – Present</span></li>
+    <li>Head of Cultural Affairs, Student Council, Dept. of Computer Science and Engineering, CNU <span class="date">· Jan – Dec 2025</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Certifications &amp; Skills</h2>
+  <ul>
+    <li>SQL Developer (SQLD), Korea Data Agency <span class="date">· Jun 2026</span></li>
+    <li>AICE Basic, KT &amp; The Korea Economic Daily <span class="date">· Aug 2025</span></li>
+  </ul>
+  <div class="tags" style="margin-top:14px">
+    <span class="tag">Computer Vision</span><span class="tag">Diffusion Models</span><span class="tag">PyTorch</span>
+    <span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">SQL</span><span class="tag">Java</span>
+  </div>
+</section>
+
+<footer>Last updated: December 2026</footer>
+</main>
+</body>
+</html>
