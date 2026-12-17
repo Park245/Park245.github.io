@@ -5,175 +5,299 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaeyeon Park</title>
 <meta name="description" content="Jaeyeon Park — undergraduate researcher in computer vision and generative models at Chungnam National University.">
+<script>
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <style>
   :root {
-    --text: #1d1d1f;
-    --muted: #5f6368;
-    --line: #e5e5e5;
-    --accent: #1a5fb4;
+    --text: #1c1f23;
+    --muted: #5d646d;
+    --line: #e4e7ea;
+    --accent: #0f6b66;
+    --accent-soft: #e5f2f1;
     --bg: #ffffff;
-    --chip: #f3f5f8;
+    --card: #f6f8f9;
+    --shadow: 0 6px 20px rgba(15, 30, 40, 0.10);
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --text:#e8e8ea; --muted:#a0a4aa; --line:#2c2f33; --accent:#7fb2ff; --bg:#121416; --chip:#1d2024; }
+  [data-theme="dark"] {
+    --text: #e6e8ea;
+    --muted: #9ba3ab;
+    --line: #2a2f34;
+    --accent: #5cc4bc;
+    --accent-soft: #17302e;
+    --bg: #121518;
+    --card: #1a1e22;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    transition: background .2s, color .2s;
   }
-  main { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  header { display: flex; gap: 32px; align-items: center; margin-bottom: 40px; }
-  header img { width: 150px; height: 150px; object-fit: cover; object-position: top; border-radius: 50%; flex-shrink: 0; }
-  h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.01em; }
-  .ko { color: var(--muted); font-weight: 400; font-size: 1.2rem; margin-left: 6px; }
-  .role { margin: 0 0 12px; color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.95rem; }
-  h2 {
-    font-size: 1.15rem; margin: 44px 0 16px; padding-bottom: 6px;
-    border-bottom: 1px solid var(--line); letter-spacing: 0.01em;
+
+  /* top bar */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
   }
-  p { margin: 0 0 12px; }
-  .item { margin-bottom: 22px; }
-  .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .title { font-weight: 600; }
-  .date { color: var(--muted); font-size: 0.92rem; white-space: nowrap; }
-  .sub { color: var(--muted); font-size: 0.95rem; }
-  ul { margin: 6px 0 0; padding-left: 20px; }
-  li { margin-bottom: 4px; }
-  .pub { padding: 16px 18px; background: var(--chip); border-radius: 10px; }
-  .pub .authors b { font-weight: 600; }
-  .venue { font-style: italic; }
+  nav .inner {
+    max-width: 900px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  nav .brand { font-weight: 600; color: var(--text); letter-spacing: .01em; }
+  nav .menu { display: flex; align-items: center; gap: 22px; font-size: .95rem; }
+  nav .menu a { color: var(--muted); }
+  nav .menu a:hover { color: var(--accent); text-decoration: none; }
+  #theme {
+    background: none; border: 0; cursor: pointer; color: var(--muted);
+    padding: 4px; display: flex; align-items: center;
+  }
+  #theme:hover { color: var(--accent); }
+  #theme svg { width: 18px; height: 18px; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 72px; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr 230px; gap: 40px; align-items: start; }
+  h1 { font-size: 2.6rem; font-weight: 300; margin: 0 0 4px; letter-spacing: -.01em; }
+  h1 .ko { font-size: 1.3rem; color: var(--muted); margin-left: 10px; font-weight: 400; }
+  .tagline { color: var(--accent); font-weight: 500; margin: 0 0 20px; }
+  .hero p { margin: 0 0 14px; }
+  .hero img {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top;
+    border-radius: 14px; box-shadow: var(--shadow); margin-top: 8px;
+  }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 18px; font-size: .95rem; }
+  .contact a { display: inline-flex; align-items: center; gap: 6px; }
+  .contact svg { width: 15px; height: 15px; fill: currentColor; }
+  .contact .sep { color: var(--line); }
+
+  h2 { font-size: 1.75rem; font-weight: 300; margin: 64px 0 22px; }
+
+  /* news */
+  .news { width: 100%; border-collapse: collapse; }
+  .news td { padding: 9px 0; vertical-align: top; }
+  .news td.when { width: 120px; font-weight: 600; white-space: nowrap; color: var(--text); }
+
+  /* publications */
+  .pub { display: grid; grid-template-columns: 170px 1fr; gap: 22px; margin-bottom: 28px; }
+  .pub .thumb { position: relative; }
+  .pub .venue {
+    display: block; background: var(--accent); color: #fff; text-align: center;
+    font-size: .78rem; font-weight: 700; letter-spacing: .04em; padding: 2px 0; border-radius: 4px 4px 0 0;
+  }
+  [data-theme="dark"] .pub .venue { color: #0d1a19; }
+  .pub .thumb img { width: 100%; display: block; border-radius: 0 0 6px 6px; box-shadow: var(--shadow); }
+  .pub .title { font-weight: 600; }
+  .pub .authors .me { border-bottom: 1.5px solid var(--text); }
+  .pub .where { color: var(--muted); }
+  .pub .where em { color: var(--text); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn {
+    font-size: .8rem; padding: 2px 12px; border: 1px solid var(--text); border-radius: 4px;
+    color: var(--text); background: none; cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .abstract {
+    display: none; margin-top: 10px; padding: 12px 14px; font-size: .92rem;
+    background: var(--card); border-left: 3px solid var(--accent); border-radius: 4px;
+  }
+  .abstract.open { display: block; }
+
+  /* timeline items */
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; margin-bottom: 22px; }
+  .item .what { font-weight: 600; }
+  .item .when { color: var(--muted); font-size: .92rem; white-space: nowrap; }
+  .item .where { grid-column: 1 / -1; color: var(--muted); font-size: .95rem; }
+  .item ul { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 20px; }
+  .item li { margin-bottom: 3px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag { background: var(--chip); padding: 3px 10px; border-radius: 999px; font-size: 0.9rem; }
-  .badge { display: inline-block; font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); margin-left: 6px; vertical-align: 2px; }
-  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
-  @media (max-width: 600px) {
-    header { flex-direction: column; text-align: center; gap: 18px; }
-    .links { justify-content: center; }
-    h1 { font-size: 1.7rem; }
+  .tag { background: var(--accent-soft); color: var(--accent); padding: 3px 11px; border-radius: 999px; font-size: .88rem; }
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain li { margin-bottom: 10px; }
+  .plain .when { color: var(--muted); font-size: .9rem; }
+
+  footer {
+    border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem;
+    text-align: center; padding: 22px 24px;
+  }
+
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero img { max-width: 220px; order: -1; margin: 0 auto; display: block; }
+    h1 { font-size: 2.1rem; }
+    .pub { grid-template-columns: 1fr; gap: 12px; }
+    .pub .thumb { max-width: 260px; }
+    .two { grid-template-columns: 1fr; }
+    nav .menu a.hide-sm { display: none; }
+    .news td.when { width: 84px; padding-right: 10px; }
+    .item { grid-template-columns: 1fr; }
+    .item .when { order: 0; }
   }
 </style>
 </head>
 <body>
-<main>
 
-<header>
-  <img src="assets/profile.jpg" alt="Photo of Jaeyeon Park">
-  <div>
-    <h1>Jaeyeon Park<span class="ko">박재연</span></h1>
-    <p class="role">Undergraduate Researcher, Computer Vision Lab<br>Chungnam National University, Daejeon, Korea</p>
-    <div class="links">
-      <a href="mailto:pjy0192@o.cnu.ac.kr">Email</a>
-      <a href="https://github.com/Park245">GitHub</a>
-      <a href="https://www.linkedin.com/in/jaeyeon-park2">LinkedIn</a>
+<nav>
+  <div class="inner">
+    <a class="brand" href="#">Jaeyeon Park</a>
+    <div class="menu">
+      <a href="#news" class="hide-sm">news</a>
+      <a href="#publications">publications</a>
+      <a href="#experience">experience</a>
+      <button id="theme" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </div>
   </div>
-</header>
+</nav>
 
-<section>
-  <h2>About</h2>
-  <p>I'm a Computer Science and Engineering undergraduate at Chungnam National University (GPA 4.26/4.5) and an undergraduate researcher in the Computer Vision Lab, advised by Prof. Yeong Jun Koh.</p>
-  <p>My research interests are generative models and computer vision. Through the AI and Generative Models program at the University of Illinois Urbana-Champaign and the follow-up research after it, I published a first-author paper at IEEE/IEIE ICCE-Asia 2026 showing that the tie-breaking rule in median fusion has a large, consistent effect on image sharpness in MultiDiffusion panorama generation.</p>
-  <p>I'm preparing for graduate study in computer vision.</p>
+<main>
+
+<section class="hero">
+  <div>
+    <h1>Jaeyeon Park<span class="ko">박재연</span></h1>
+    <p class="tagline">Generative Models · Computer Vision</p>
+    <p>I am an undergraduate researcher in the <strong>Computer Vision Lab</strong> at <strong>Chungnam National University</strong>, advised by Prof. Yeong Jun Koh. I am pursuing a B.S. in Computer Science and Engineering (GPA 4.26/4.5).</p>
+    <p>I am interested in diffusion-based generative models and how small design choices inside them change what they produce. Through the AI and Generative Models program at the University of Illinois Urbana-Champaign and the follow-up research after it, I published a first-author paper at IEEE/IEIE ICCE-Asia 2026 on latent fusion in MultiDiffusion panorama generation.</p>
+    <p>I am preparing for graduate study in computer vision.</p>
+    <div class="contact">
+      <a href="mailto:pjy0192@o.cnu.ac.kr"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5zm2 .9v.3l8 5.3 8-5.3v-.3zm16 2.7-7.4 4.9a1 1 0 0 1-1.1 0L4 9.1V18h16z"/></svg>Email</a>
+      <span class="sep">/</span>
+      <a href="https://github.com/Park245"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      <span class="sep">/</span>
+      <a href="https://www.linkedin.com/in/jaeyeon-park2"><svg viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.7 13 12.7 14.3V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.9-1.6c3 0 3.6 2 3.6 4.6z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+  <img src="assets/profile.jpg" alt="Photo of Jaeyeon Park">
 </section>
 
-<section>
+<section id="news">
+  <h2>News</h2>
+  <table class="news">
+    <tr><td class="when">Dec 2026</td><td>Received the <strong>Dean's Award for Academic and Research Excellence</strong> from the College of Engineering, CNU.</td></tr>
+    <tr><td class="when">Oct 2026</td><td>Presented my first-author paper at <a href="#publications">IEEE/IEIE ICCE-Asia 2026</a> in Gangwon, Korea.</td></tr>
+    <tr><td class="when">Jul 2026</td><td>Joined the AI and Generative Models program at the University of Illinois Urbana-Champaign.</td></tr>
+    <tr><td class="when">Mar 2026</td><td>Joined the Computer Vision Lab at CNU as an undergraduate researcher.</td></tr>
+  </table>
+</section>
+
+<section id="publications">
   <h2>Publications</h2>
   <div class="pub">
-    <div class="title">Effect of Tie-Breaking Direction on Sharpness in MultiDiffusion Latent Fusion</div>
-    <div class="authors"><b>Jaeyeon Park</b>, T. Lee, J. Jeong, and Y. J. Koh</div>
-    <div class="venue">IEEE/IEIE International Conference on Consumer Electronics – Asia (ICCE-Asia), Oct. 2026<span class="badge">First author</span></div>
-    <ul>
-      <li>Large-scale study of 8,000 generated panoramas (100 prompts × 16 seeds × 5 fusion methods) comparing latent-fusion methods for MultiDiffusion.</li>
-      <li>Found that the tie-breaking rule in median fusion has a large, consistent effect on image sharpness, confirmed with BRISQUE, a contrast-normalization control, and a CLIP-based check.</li>
-    </ul>
-    <div class="links" style="margin-top:8px"><a href="https://github.com/Park245/fusion-operator-panorama">Code</a></div>
+    <div class="thumb">
+      <span class="venue">ICCE-Asia</span>
+      <img src="assets/pub-multidiffusion.jpg" alt="Panorama crops produced by different fusion operators">
+    </div>
+    <div>
+      <div class="title">Effect of Tie-Breaking Direction on Sharpness in MultiDiffusion Latent Fusion</div>
+      <div class="authors"><span class="me">Jaeyeon Park</span>, T. Lee, J. Jeong, and Y. J. Koh</div>
+      <div class="where"><em>IEEE/IEIE International Conference on Consumer Electronics – Asia (ICCE-Asia)</em>, 2026</div>
+      <div class="btns">
+        <button class="btn" data-abs="abs1">Abstract</button>
+        <a class="btn" href="https://github.com/Park245/fusion-operator-panorama">Code</a>
+      </div>
+      <div class="abstract" id="abs1">
+        MultiDiffusion builds a panorama by denoising overlapping windows and fusing their latents. We compared five fusion operators on 8,000 generated panoramas (100 prompts × 16 seeds × 5 methods) and found that the tie-breaking rule in median fusion — which of the two middle values is kept when the number of views is even — has a large, consistent effect on image sharpness. The effect holds under BRISQUE scores, a contrast-normalization control, and a CLIP-based check.
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Research Experience</h2>
+<section id="experience">
+  <h2>Experience</h2>
 
   <div class="item">
-    <div class="row"><span class="title">Undergraduate Research Assistant, Computer Vision Lab</span><span class="date">Mar 2026 – Present</span></div>
-    <div class="sub">Chungnam National University · Advisor: Prof. Yeong Jun Koh</div>
+    <span class="what">Undergraduate Research Assistant, Computer Vision Lab</span>
+    <span class="when">Mar 2026 – Present</span>
+    <span class="where">Chungnam National University · Advisor: Prof. Yeong Jun Koh</span>
     <ul>
       <li>Reviewed Transformer-based object detection papers (DETR, Deformable DETR, DN-DETR, DINO) in lab paper-review sessions.</li>
     </ul>
   </div>
 
   <div class="item">
-    <div class="row"><span class="title">Visiting Student, AI and Generative Models</span><span class="date">Jul 2026 – Sep 2026</span></div>
-    <div class="sub">Global Education and Training, University of Illinois Urbana-Champaign (Global SW/AI Talent Program)</div>
+    <span class="what">Visiting Student, AI and Generative Models</span>
+    <span class="when">Jul 2026 – Sep 2026</span>
+    <span class="where">Global Education and Training, University of Illinois Urbana-Champaign</span>
     <ul>
-      <li>Implemented DDPM with Classifier-Free Guidance on MNIST; compared generation quality across guidance strengths and ran RePaint-based inpainting experiments (<a href="https://github.com/Park245/ddpm-cfg-mnist">code</a>).</li>
-      <li>Follow-up research on MultiDiffusion panorama generation (Aug–Sep 2026), published as a first-author paper at ICCE-Asia 2026.</li>
-      <li>Received a Certificate of Recognition from UIUC Global Education and Training.</li>
+      <li>Implemented DDPM with Classifier-Free Guidance on MNIST; compared guidance strengths and ran RePaint-based inpainting (<a href="https://github.com/Park245/ddpm-cfg-mnist">code</a>).</li>
+      <li>Continued with follow-up research on MultiDiffusion panorama generation, which became a first-author ICCE-Asia 2026 paper.</li>
+      <li>Received a Certificate of Recognition.</li>
     </ul>
+  </div>
+
+  <div class="item">
+    <span class="what">pwn.college Security Training</span>
+    <span class="when">Jan 2026 – Feb 2026</span>
+    <span class="where">Arizona State University · COSS CNU–ASU Exchange Program</span>
   </div>
 </section>
 
 <section>
-  <h2>Education</h2>
+  <h2>Education &amp; Honors</h2>
   <div class="item">
-    <div class="row"><span class="title">Chungnam National University</span><span class="date">Mar 2022 – Feb 2028 (expected)</span></div>
-    <div class="sub">B.S. in Computer Science and Engineering · Minor in Cloud Computing (in progress)</div>
+    <span class="what">Chungnam National University</span>
+    <span class="when">Mar 2022 – Feb 2028 (expected)</span>
+    <span class="where">B.S. in Computer Science and Engineering · Minor in Cloud Computing (in progress)</span>
     <ul>
       <li>GPA 4.26/4.5 (Major 4.28/4.5) · Academic scholarship every semester</li>
+      <li>Dean's Award for Academic and Research Excellence, College of Engineering (Dec 2026)</li>
     </ul>
   </div>
 </section>
 
 <section>
-  <h2>Honors &amp; Awards</h2>
-  <div class="item">
-    <div class="row"><span class="title">Dean's Award for Academic and Research Excellence</span><span class="date">Dec 2026</span></div>
-    <div class="sub">College of Engineering, Chungnam National University</div>
+  <h2>More</h2>
+  <div class="two">
+    <div>
+      <ul class="plain">
+        <li>President, Student Council, Dept. of Computer and Artificial Intelligence, CNU<br><span class="when">Jan 2026 – Present</span></li>
+        <li>Head of Cultural Affairs, Student Council, Dept. of Computer Science and Engineering, CNU<br><span class="when">Jan 2025 – Dec 2025</span></li>
+        <li>Machine Learning team project (Kaggle): player-death classification from game combat data<br><span class="when">Fall 2026</span></li>
+        <li>Attendee, DEF CON 33, Las Vegas<br><span class="when">Aug 2025</span></li>
+      </ul>
+    </div>
+    <div>
+      <ul class="plain">
+        <li>SQL Developer (SQLD), Korea Data Agency<br><span class="when">Jun 2026</span></li>
+        <li>AICE Basic, KT &amp; The Korea Economic Daily<br><span class="when">Aug 2025</span></li>
+      </ul>
+      <div class="tags" style="margin-top:16px">
+        <span class="tag">PyTorch</span><span class="tag">Diffusion Models</span><span class="tag">Computer Vision</span>
+        <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Projects</h2>
-  <div class="item">
-    <div class="row"><span class="title">Machine Learning Course Team Project (Kaggle)</span><span class="date">Fall 2026</span></div>
-    <ul>
-      <li>Binary classifier predicting player death from game combat data, evaluated by F1 score; compared decision-threshold tuning and domain-knowledge features under identical settings.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <h2>Other Experience</h2>
-  <ul>
-    <li>pwn.college Security Training, Arizona State University (COSS CNU–ASU Exchange Program) <span class="date">· Jan – Feb 2026</span></li>
-    <li>Attendee, DEF CON 33, Las Vegas <span class="date">· Aug 2025</span></li>
-  </ul>
-</section>
-
-<section>
-  <h2>Leadership</h2>
-  <ul>
-    <li>President, Student Council, Dept. of Computer and Artificial Intelligence, CNU <span class="date">· Jan 2026 – Present</span></li>
-    <li>Head of Cultural Affairs, Student Council, Dept. of Computer Science and Engineering, CNU <span class="date">· Jan – Dec 2025</span></li>
-  </ul>
-</section>
-
-<section>
-  <h2>Certifications &amp; Skills</h2>
-  <ul>
-    <li>SQL Developer (SQLD), Korea Data Agency <span class="date">· Jun 2026</span></li>
-    <li>AICE Basic, KT &amp; The Korea Economic Daily <span class="date">· Aug 2025</span></li>
-  </ul>
-  <div class="tags" style="margin-top:14px">
-    <span class="tag">Computer Vision</span><span class="tag">Diffusion Models</span><span class="tag">PyTorch</span>
-    <span class="tag">Python</span><span class="tag">Deep Learning</span><span class="tag">SQL</span><span class="tag">Java</span>
-  </div>
-</section>
-
-<footer>Last updated: December 2026</footer>
 </main>
+
+<footer>© 2026 Jaeyeon Park · Last updated December 2026</footer>
+
+<script>
+  document.getElementById("theme").addEventListener("click", function () {
+    var t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem("theme", t);
+  });
+  document.querySelectorAll("[data-abs]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.getElementById(b.dataset.abs).classList.toggle("open");
+    });
+  });
+</script>
 </body>
 </html>
